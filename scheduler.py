@@ -63,18 +63,22 @@ def main():
     
     now = get_wib_time()
     print(f"⏰ Current time: {now.strftime('%Y-%m-%d %H:%M:%S')} WIB", flush=True)
+    print(f"📍 Server timezone: CST (UTC+8), WIB is UTC+7", flush=True)
+    print(f"   Server ahead by 1 hour", flush=True)
     print(flush=True)
     
-    # Jadwal jam 21:50 hari ini (jika belum lewat)
-    if now.hour < 21 or (now.hour == 21 and now.minute < 50):
-        print("📅 Scheduled: 21:50 WIB HARI INI", flush=True)
-        schedule.every().day.at("21:50").do(send_dm_job)
-    else:
-        print("⏭️ Skipped 21:50 (sudah lewat)", flush=True)
+    # PENTING: schedule library pakai waktu server (CST)
+    # CST = WIB + 1 jam
+    # Jadi 21:58 WIB = 22:58 CST
+    #      07:00 WIB = 08:00 CST
     
-    # Jadwal jam 7 pagi setiap hari
-    print("📅 Scheduled: 07:00 WIB SETIAP HARI", flush=True)
-    schedule.every().day.at("07:00").do(send_dm_job)
+    # Jadwal jam 21:58 WIB hari ini = 22:58 CST
+    print("📅 Scheduled: 21:58 WIB (22:58 server time) HARI INI", flush=True)
+    schedule.every().day.at("22:58").do(send_dm_job)
+    
+    # Jadwal jam 7 pagi WIB setiap hari = 08:00 CST
+    print("📅 Scheduled: 07:00 WIB (08:00 server time) SETIAP HARI", flush=True)
+    schedule.every().day.at("08:00").do(send_dm_job)
     
     print(flush=True)
     print("⏳ Waiting for scheduled jobs...", flush=True)
