@@ -73,8 +73,8 @@ def main():
     #      07:00 WIB = 00:00 UTC
     
     # Test: 22:12 WIB = 15:12 UTC
-    print("📅 Scheduled: 22:25 WIB (15:25 UTC) HARI INI (TEST)", flush=True)
-    schedule.every().day.at("15:25").do(send_dm_job)
+    print("📅 Scheduled: 22:45 WIB (15:45 UTC) HARI INI (TEST)", flush=True)
+    schedule.every().day.at("15:45").do(send_dm_job)
     
     # Jadwal jam 7 pagi WIB = 00:00 UTC
     print("📅 Scheduled: 07:00 WIB (00:00 UTC) SETIAP HARI", flush=True)
