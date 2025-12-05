@@ -1,4 +1,5 @@
 services:
+  # HTTP Server - untuk trigger manual via URL
   tiktok-bot:
     build: .
     container_name: tiktok-dm-bot
@@ -11,3 +12,15 @@ services:
     volumes:
       - ./cookies.json:/app/cookies.json:ro
     command: python server.py
+
+  # Scheduler - untuk kirim otomatis terjadwal
+  scheduler:
+    build: .
+    container_name: tiktok-scheduler
+    restart: unless-stopped
+    environment:
+      - TIKTOK_TARGET_USERNAME=sulisstiawatiii_
+      - TIKTOK_DM_MESSAGE=Halo ini pesan otomatis untuk streak api
+    volumes:
+      - ./cookies.json:/app/cookies.json:ro
+    command: python scheduler.py
