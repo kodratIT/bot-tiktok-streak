@@ -1,0 +1,13 @@
+services:
+  tiktok-bot:
+    build: .
+    container_name: tiktok-dm-bot
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      - TIKTOK_TARGET_USERNAME=sulisstiawatiii_
+      - TIKTOK_DM_MESSAGE=Halo ini pesan otomatis untuk streak api
+    volumes:
+      - ./cookies.json:/app/cookies.json:ro
+    command: python server.py

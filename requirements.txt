@@ -1,0 +1,15 @@
+# TikTok DM Bot Dependencies
+
+# Core
+requests>=2.31.0
+flask>=3.0.0
+
+# Browser automation
+playwright>=1.40.0
+
+# Cookie extraction (lokal)
+browser-cookie3>=0.19.1
+
+# Utilities
+pytz>=2023.3
+schedule>=1.2.0
