@@ -16,7 +16,7 @@ import os
 TARGET_USERNAME = os.getenv("TIKTOK_TARGET_USERNAME", "sulisstiawatiii_")
 
 # Pesan yang akan dikirim
-DM_MESSAGE = os.getenv("TIKTOK_DM_MESSAGE", "Halo ini pesan otomatis untuk streak api")
+DM_MESSAGE = os.getenv("TIKTOK_DM_MESSAGE", "Halo! 👋 Ini pesan otomatis harian untuk menjaga streak kita tetap aktif. happy nice day! 🌟")
 
 
 # =============================================================================

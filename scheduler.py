@@ -67,18 +67,18 @@ def main():
     print(f"   Server ahead by 1 hour", flush=True)
     print(flush=True)
     
-    # PENTING: schedule library pakai waktu server (CST)
-    # CST = WIB + 1 jam
-    # Jadi 21:58 WIB = 22:58 CST
-    #      07:00 WIB = 08:00 CST
+    # PENTING: Docker container pakai UTC!
+    # UTC = WIB - 7 jam
+    # Jadi 22:10 WIB = 15:10 UTC
+    #      07:00 WIB = 00:00 UTC
     
-    # Jadwal jam 21:58 WIB hari ini = 22:58 CST
-    print("📅 Scheduled: 21:58 WIB (22:58 server time) HARI INI", flush=True)
-    schedule.every().day.at("22:58").do(send_dm_job)
+    # Test: 22:12 WIB = 15:12 UTC
+    print("📅 Scheduled: 22:25 WIB (15:25 UTC) HARI INI (TEST)", flush=True)
+    schedule.every().day.at("15:25").do(send_dm_job)
     
-    # Jadwal jam 7 pagi WIB setiap hari = 08:00 CST
-    print("📅 Scheduled: 07:00 WIB (08:00 server time) SETIAP HARI", flush=True)
-    schedule.every().day.at("08:00").do(send_dm_job)
+    # Jadwal jam 7 pagi WIB = 00:00 UTC
+    print("📅 Scheduled: 07:00 WIB (00:00 UTC) SETIAP HARI", flush=True)
+    schedule.every().day.at("00:00").do(send_dm_job)
     
     print(flush=True)
     print("⏳ Waiting for scheduled jobs...", flush=True)

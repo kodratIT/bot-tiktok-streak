@@ -1,5 +1,5 @@
 services:
-  # HTTP Server - untuk trigger manual via URL
+  # HTTP Server
   tiktok-bot:
     build: .
     container_name: tiktok-dm-bot
@@ -11,9 +11,15 @@ services:
       - TIKTOK_DM_MESSAGE=Halo ini pesan otomatis untuk streak api
     volumes:
       - ./cookies.json:/app/cookies.json:ro
+      - ./scheduler.py:/app/scheduler.py:ro
+      - ./browser_automation.py:/app/browser_automation.py:ro
+      - ./config.py:/app/config.py:ro
+      - ./server.py:/app/server.py:ro
+      - ./main.py:/app/main.py:ro
+      - ./tiktok_dm.py:/app/tiktok_dm.py:ro
     command: python server.py
 
-  # Scheduler - untuk kirim otomatis terjadwal
+  # Scheduler
   scheduler:
     build: .
     container_name: tiktok-scheduler
@@ -23,4 +29,8 @@ services:
       - TIKTOK_DM_MESSAGE=Halo ini pesan otomatis untuk streak api
     volumes:
       - ./cookies.json:/app/cookies.json:ro
+      - ./scheduler.py:/app/scheduler.py:ro
+      - ./browser_automation.py:/app/browser_automation.py:ro
+      - ./config.py:/app/config.py:ro
+      - ./tiktok_dm.py:/app/tiktok_dm.py:ro
     command: python scheduler.py
